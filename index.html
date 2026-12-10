@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOTW Combat Compendium — คลังเทคนิค Zelda: Breath of the Wild (มือใหม่ถึงโปร)</title>
+  <meta name="description" content="รวม 94 เทคนิคการต่อสู้ Zelda: Breath of the Wild พร้อมคลิปสาธิตและคลิปสอน จัดหมวดหมู่ครบ 8 หมวด และสารบัญไล่ระดับตั้งแต่มือใหม่ถึงโปร จาก Rin's Complete BOTW Combat Glossary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Sheikah Slate Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <button id="mobileTocBtn" class="icon-btn mobile-only" aria-label="เปิดสารบัญ" title="เปิดสารบัญ">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+        </svg>
+      </button>
+      <a href="#top" class="brand" id="brandHome">
+        <span class="sheikah-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <path d="M20 4C11.5 4 4.5 11.5 2.5 16.5C4.5 21.5 11.5 29 20 29C28.5 29 35.5 21.5 37.5 16.5C35.5 11.5 28.5 4 20 4Z" stroke="currentColor" stroke-width="2" />
+            <circle cx="20" cy="16.5" r="5.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="20" cy="16.5" r="2" fill="currentColor" />
+            <path d="M20 29V37M14 27L11 33M26 27L29 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">BOTW Combat Compendium</span>
+          <span class="brand-sub">คลังเทคนิค Zelda มือใหม่ → โปร</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        id="globalSearch"
+        placeholder="ค้นหาเทคนิค เช่น TCR, SBR, Bomb Parry, แพรี่, มือใหม่... (กด /)"
+        autocomplete="off"
+      />
+      <kbd class="search-kbd">/</kbd>
+    </div>
+
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="โหมดภาษา">
+        <button class="lang-btn active" data-lang="both" title="แสดงภาษาไทย + ต้นฉบับอังกฤษ">TH+EN</button>
+        <button class="lang-btn" data-lang="th" title="เน้นคำอธิบายภาษาไทย">ไทย</button>
+        <button class="lang-btn" data-lang="en" title="แสดงต้นฉบับภาษาอังกฤษ">EN</button>
+      </div>
+      <button id="controlsHelpBtn" class="header-pill-btn" title="คู่มือปุ่มกดและเกณฑ์ความยาก">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="6" width="20" height="12" rx="4" />
+          <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" stroke-linecap="round" />
+        </svg>
+        <span class="hide-sm">คู่มือปุ่มกด</span>
+      </button>
+      <button id="themeToggleBtn" class="icon-btn" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม Sheikah Dark / Hyrule Light">
+        <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="tocBackdrop" class="toc-backdrop hidden"></div>
+
+  <div class="app-shell" id="top">
+    <!-- Persistent Left Sidebar: Interactive Table of Contents -->
+    <aside id="sidebarToc" class="sidebar-toc" aria-label="สารบัญเทคนิค">
+      <div class="toc-header">
+        <div class="toc-title-row">
+          <h2>สารบัญเทคนิค</h2>
+          <button id="closeTocBtn" class="icon-btn mobile-only" aria-label="ปิดสารบัญ">✕</button>
+        </div>
+
+        <!-- Mastery Progress Tracker -->
+        <div class="progress-widget">
+          <div class="progress-top">
+            <span class="progress-label">ความคืบหน้าการฝึก</span>
+            <span class="progress-count" id="masteryCountText">0 / 94 (0%)</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="masteryBarFill" style="width: 0%"></div>
+          </div>
+          <div class="progress-tier-dots" id="masteryTierStats"></div>
+        </div>
+
+        <!-- TOC Mode Switcher -->
+        <div class="toc-mode-tabs" role="tablist">
+          <button class="toc-tab active" data-toc-mode="tier" role="tab" aria-selected="true">
+            🎯 มือใหม่ → โปร
+          </button>
+          <button class="toc-tab" data-toc-mode="category" role="tab" aria-selected="false">
+            📚 8 หมวดหมู่
+          </button>
+        </div>
+
+        <!-- TOC Mini Filter -->
+        <div class="toc-filter-box">
+          <input type="text" id="tocSearch" placeholder="กรองชื่อในสารบัญ..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- TOC Dynamic Tree -->
+      <nav class="toc-tree" id="tocTree"></nav>
+
+      <div class="toc-footer">
+        <button id="resetProgressBtn" class="text-danger-btn" title="ล้างสถานะการฝึกทั้งหมด">
+          รีเซ็ตความคืบหน้า
+        </button>
+        <a id="sourceDocLink" href="https://docs.google.com/document/d/1qtYT06sxweRW3tRnovcCc-f4xIOGFNsD02pG1TzloHc/edit" target="_blank" rel="noopener noreferrer" class="toc-source-link">
+          ต้นฉบับ Google Docs ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="main-content">
+      <!-- Hero Banner & Beginner-to-Pro Roadmap -->
+      <section class="hero-section">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-top">
+          <div class="hero-badge">SHEIKAH COMBAT ARCHIVE • RIN'S COMPLETE BOTW GLOSSARY</div>
+          <h1 class="hero-title">คลังเทคนิคการต่อสู้ <span>Zelda: Breath of the Wild</span></h1>
+          <p class="hero-subtitle">
+            รวบรวมครบทั้ง <strong>94 เทคนิค</strong> แบ่งหมวดหมู่ชัดเจน <strong>8 หมวด</strong> พร้อมระบบเชื่อมต่อและเล่นคลิปสาธิต
+            (<strong>117 คลิป</strong> จาก Google Drive และ YouTube) และสารบัญเส้นทางฝึกฝนไล่ระดับตั้งแต่ผู้เล่นมือใหม่จนถึงระดับโปร
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-pill"><span class="stat-num" id="statTotal">94</span><span class="stat-lbl">เทคนิคทั้งหมด</span></div>
+            <div class="stat-pill"><span class="stat-num" id="statClips">117</span><span class="stat-lbl">คลิปวิดีโอเชื่อมต่อ</span></div>
+            <div class="stat-pill"><span class="stat-num">8</span><span class="stat-lbl">หมวดหมู่ต่อสู้</span></div>
+            <div class="stat-pill"><span class="stat-num">4</span><span class="stat-lbl">ระดับ มือใหม่ → โปร</span></div>
+          </div>
+        </div>
+
+        <!-- Beginner to Pro Visual Learning Roadmap -->
+        <div class="roadmap-panel">
+          <div class="roadmap-header">
+            <div>
+              <h2>🗺️ เส้นทางฝึกฝนแนะนำ: มือใหม่ → โปร (Beginner-to-Pro Roadmap)</h2>
+              <p>คลิกเลือกแต่ละระดับเพื่อกรองดูเทคนิคในระดับนั้น หรือคลิกที่ท่าสำคัญ (Milestone) เพื่อกระโดดไปดูวิธีทำและคลิปทันที</p>
+            </div>
+            <button id="toggleRoadmapBtn" class="ghost-btn" aria-expanded="true">ซ่อนแผนผัง</button>
+          </div>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+        </div>
+      </section>
+
+      <!-- Control Bar: Grouping Mode, Filters, Sorting -->
+      <section class="controls-bar" aria-label="ตัวกรองและจัดเรียง">
+        <div class="controls-row-top">
+          <div class="view-mode-group">
+            <span class="ctrl-label">มุมมองจัดกลุ่ม:</span>
+            <div class="segmented-control">
+              <button class="seg-btn active" data-group-by="tier">🎯 ตามระดับ (มือใหม่ → โปร)</button>
+              <button class="seg-btn" data-group-by="category">📚 ตามหมวดหมู่ (8 หมวด)</button>
+            </div>
+          </div>
+
+          <div class="quick-toggles">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterCoreOnly" />
+              <span>⭐ เฉพาะท่าหลักที่ควรฝึก</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterHasYoutube" />
+              <span>🎬 มีคลิปสอน YouTube</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="controls-row-filters">
+          <div class="select-wrap">
+            <label for="filterTier">ระดับฝีมือ</label>
+            <select id="filterTier">
+              <option value="all">ทุกระดับ (94)</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="filterCategory">หมวดหมู่</label>
+            <select id="filterCategory">
+              <option value="all">ทุกหมวดหมู่ (8)</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="filterDifficulty">ความยาก</label>
+            <select id="filterDifficulty">
+              <option value="all">ทุกระดับความยาก</option>
+              <option value="1">★☆☆☆☆ (1 ดาว — ง่ายมาก)</option>
+              <option value="2">★★☆☆☆ (2 ดาว — ปานกลาง)</option>
+              <option value="3">★★★☆☆ (3 ดาว — ยาก)</option>
+              <option value="4">★★★★☆ (4 ดาว — ยากมาก)</option>
+              <option value="5">★★★★★ (5 ดาว — ระดับโปร)</option>
+              <option value="other">กลไก / แปรผัน (- / Varies)</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="filterUsefulness">ความคุ้มค่า</label>
+            <select id="filterUsefulness">
+              <option value="all">ทั้งหมด</option>
+              <option value="5">★★★★★ (จำเป็นมาก)</option>
+              <option value="4">★★★★☆ ขึ้นไป</option>
+              <option value="3">★★★☆☆ ขึ้นไป</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="filterMastery">สถานะการฝึก</label>
+            <select id="filterMastery">
+              <option value="all">ทั้งหมด</option>
+              <option value="unmastered">ยังไม่ฝึก</option>
+              <option value="mastered">ฝึกแล้ว ✓</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="sortBy">เรียงลำดับ</label>
+            <select id="sortBy">
+              <option value="default">ลำดับมาตรฐาน</option>
+              <option value="diff-asc">ง่าย → ยาก</option>
+              <option value="diff-desc">ยาก → ง่าย</option>
+              <option value="use-desc">ความคุ้มค่าสูงสุด</option>
+              <option value="name-asc">ชื่อ A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-status-bar">
+          <div id="resultsSummary" class="results-summary">กำลังแสดง 94 จาก 94 เทคนิค</div>
+          <button id="clearFiltersBtn" class="ghost-btn hidden">ล้างตัวกรองทั้งหมด</button>
+        </div>
+      </section>
+
+      <!-- Main Technique Sections Container -->
+      <div id="techniquesContainer" class="techniques-container"></div>
+
+      <!-- Footer Credits -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <strong>แหล่งอ้างอิงเนื้อหาต้นฉบับ:</strong> Rin's Complete BOTW Combat Glossary
+            <div class="footer-links">
+              <a href="https://docs.google.com/document/d/1qtYT06sxweRW3tRnovcCc-f4xIOGFNsD02pG1TzloHc/edit" target="_blank" rel="noopener noreferrer">Google Docs ต้นฉบับ</a>
+              <span>•</span>
+              <a href="https://discord.gg/pNEVNvz" target="_blank" rel="noopener noreferrer">Discord (botw_techhelp)</a>
+              <span>•</span>
+              <a href="https://twitter.com/RinHara5aki" target="_blank" rel="noopener noreferrer">Twitter @RinHara5aki</a>
+              <span>•</span>
+              <a href="https://www.youtube.com/c/rinhara5aki" target="_blank" rel="noopener noreferrer">YouTube RinHara5aki</a>
+            </div>
+          </div>
+          <p class="footer-note">
+            คลังเทคนิคเว็บนี้จัดทำเพื่อช่วยให้ผู้เล่นค้นหา ฝึกฝนตามลำดับ และรับชมคลิปสาธิตได้อย่างลื่นไหลโดยไม่หน่วงเครื่อง
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Video Theater & Technique Detail Modal -->
+  <div id="theaterModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog theater-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Technique Name</h2>
+          <p id="modalThTitle" class="modal-th-subtitle"></p>
+        </div>
+        <div class="modal-header-actions">
+          <button id="modalMasteryBtn" class="mastery-pill-btn">
+            <span class="check-icon">✓</span> <span>ฝึกแล้ว</span>
+          </button>
+          <button id="closeTheaterBtn" class="icon-btn" aria-label="ปิดหน้าต่าง" title="ปิด (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body theater-body">
+        <!-- Video Player Section -->
+        <div class="theater-video-section">
+          <div class="video-tabs" id="modalVideoTabs"></div>
+          <div class="video-frame-shell">
+            <iframe
+              id="modalVideoFrame"
+              src="about:blank"
+              title="Video demonstration"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-toolbar">
+            <span id="videoHintText" class="video-hint">หากคลิปโหลดช้าหรือติดสิทธิ์แสดงผล สามารถกดเปิดดูในหน้าต่างใหม่ได้ทันที</span>
+            <a id="modalExternalVideoLink" href="#" target="_blank" rel="noopener noreferrer" class="open-ext-btn">
+              เปิดคลิปต้นฉบับ ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Technique Metadata & Explanations -->
+        <div class="theater-info-section">
+          <div id="modalRatings" class="modal-ratings-grid"></div>
+          <div id="modalInputWrap" class="modal-input-box"></div>
+
+          <div class="modal-desc-block">
+            <h3>คำอธิบายภาษาไทย (สรุปเข้าใจง่าย)</h3>
+            <p id="modalThDesc" class="th-desc-text"></p>
+          </div>
+
+          <div class="modal-desc-block">
+            <h3>คำอธิบายต้นฉบับ (Rin's Glossary — English)</h3>
+            <div id="modalEnDesc" class="en-desc-text"></div>
+          </div>
+
+          <div id="modalRelatedWrap" class="modal-related-block hidden">
+            <h3>เทคนิคที่เกี่ยวข้อง (คลิกเพื่อกระโดดไปดู)</h3>
+            <div id="modalRelatedChips" class="related-chips"></div>
+          </div>
+
+          <div id="modalRefsWrap" class="modal-refs-block hidden">
+            <h3>เครดิตและลิงก์คลิปสอนเพิ่มเติม</h3>
+            <div id="modalRefsList" class="ref-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalPrevBtn" class="nav-modal-btn">← เทคนิคก่อนหน้า</button>
+        <span id="modalCounter" class="modal-counter">1 / 94</span>
+        <button id="modalNextBtn" class="nav-modal-btn">เทคนิคถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls & Notation Help Modal -->
+  <div id="controlsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="controlsModalTitle">
+    <div class="modal-dialog help-dialog">
+      <div class="modal-header">
+        <h2 id="controlsModalTitle">🎮 คู่มือปุ่มกดและสัญลักษณ์ (Controls & Notation)</h2>
+        <button id="closeControlsBtn" class="icon-btn" aria-label="ปิด">✕</button>
+      </div>
+      <div class="modal-body help-body">
+        <div class="help-notice">
+          <strong>ข้อตกลงพื้นฐานจากเอกสารต้นฉบับ:</strong>
+          <ul>
+            <li>เทคนิคทั้งหมดในคลังนี้เป็น<strong>เทคนิคทั่วไป (General Techniques)</strong> ไม่จำกัดเฉพาะศัตรูตัวใดตัวหนึ่ง</li>
+            <li>อ้างอิงปุ่มกดมาตรฐานของ Nintendo Switch โดย<strong>ปิด (OFF)</strong> ตัวเลือก <em>"Change jump button"</em></li>
+            <li>ระดับความยาก (Difficulty) และความคุ้มค่า (Usefulness) ประเมินจากทั้งความยากของปุ่ม จังหวะเวลา ความซับซ้อน และการนำไปใช้จริงในไฟต์</li>
+          </ul>
+        </div>
+
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="btn-cap btn-bumper">ZL</span>
+            <div><strong>ตั้งโล่ / ล็อกเป้า / Daruk</strong><p>ใช้ล็อกเป้าศัตรู ตั้งโล่ป้องกัน และเปิด-ปิดเกราะ Daruk’s Protection</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-bumper">ZR</span>
+            <div><strong>ดึงธนู / เข้า Bullet Time</strong><p>กดขณะอยู่กลางอากาศเพื่อเข้าสู่โหมดสโลว์โมชัน (Bullet Time)</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-bumper">L</span>
+            <div><strong>ใช้รูน (ระเบิด / Magnesis / Cryonis)</strong><p>ปล่อยระเบิด กดจุดระเบิด หรือใช้งาน Sheikah Slate Rune</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-bumper">R</span>
+            <div><strong>เตรียมปาอาวุธ / Pivoting</strong><p>ใช้หันหน้าตัวละครตามกล้องทันที (Pivot) หรือปาอาวุธ</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-face-x">X</span>
+            <div><strong>กระโดด / กางร่ม / Jump Cancel</strong><p>กระโดด หลบข้าง/ตีลังกาหลัง (คู่กับ ZL) และยกเลิกอนิเมชัน</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-face-y">Y</span>
+            <div><strong>โจมตี / ชาร์จหมุน / เล่นโล่ฟัน</strong><p>โจมตีด้วยอาวุธประชิด ชาร์จพลัง Urbosa หรือฟันระหว่างเล่นโล่</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-face-a">A</span>
+            <div><strong>แพรี่ / กดยืนยัน / Shield Surf</strong><p>กด ZL+A เพื่อแพรี่ หรือกดกลางอากาศเพื่อขึ้นยืนบนโล่</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-face-b">B</span>
+            <div><strong>เก็บอาวุธ / วิ่ง / ยกเลิก</strong><p>ใช้เก็บอาวุธหรือยกเลิกท่าชาร์จ</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-stick">L3</span>
+            <div><strong>กดแกนอนาล็อกซ้ายลง (ย่อตัว)</strong><p>Nintendo Switch ไม่มีชื่อปุ่มทางการ จึงใช้ L3 ตามมาตรฐาน PS/Xbox</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-stick">R3</span>
+            <div><strong>กดแกนอนาล็อกขวาลง (ส่องกล้อง)</strong><p>ใช้ซูมส่องกล้อง (Scope) หรือทำเทคนิค Bomb Hold Displacement</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-dir">↔ ↑ ↓</span>
+            <div><strong>ทิศทางแกนอนาล็อกซ้าย (Left Stick)</strong><p>ลูกศรทั้งหมดหมายถึงแกนซ้ายสำหรับเดิน/ทิศหลบ <strong>ไม่ใช่</strong>แกนขวาคุมกล้อง</p></div>
+          </div>
+          <div class="legend-item">
+            <span class="btn-cap btn-sys">D-Pad</span>
+            <div><strong>เมนูด่วนสลับอาวุธ / โล่ / รูน</strong><p>หัวใจของ Switch Cancel และสลับระเบิดกลม-เหลี่ยมกลางอากาศ</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top floating button -->
+  <button id="backToTopBtn" class="back-to-top hidden" aria-label="กลับขึ้นด้านบน" title="กลับขึ้นด้านบน">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
